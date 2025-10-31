@@ -68,7 +68,7 @@ namespace HomeWork
                     {
                         if (grade >= 2 && grade <= 5)
                         {
-                            _grades[name] = grade;
+                            _grades[name!] = grade; // added !
                             Console.WriteLine($"Added: {name} — {grade}");
                         }
                         else
@@ -85,7 +85,7 @@ namespace HomeWork
                     string? query = Console.ReadLine();
                     if (query?.ToLower() == "exit") break;
 
-                    if (_grades.TryGetValue(query, out double result))
+                    if (_grades.TryGetValue(query!, out double result)) // added !
                         Console.WriteLine($"{query}'s grade is {result}");
                     else
                         Console.WriteLine($"No student found with name {query}.");
@@ -122,7 +122,7 @@ namespace HomeWork
                     string? input = Console.ReadLine();
                     if (input?.ToLower() == "exit") break;
 
-                    AddLast(input);
+                    AddLast(input!); // added !
                     Console.WriteLine("List in normal order:");
                     PrintForward();
 
